@@ -1,0 +1,18 @@
+<Project>
+  <PropertyGroup>
+    <Version>2.2.1</Version>
+    <AssemblyVersion>2.2.1.0</AssemblyVersion>
+    <FileVersion>2.2.1.0</FileVersion>
+    <InformationalVersion>2.2.1</InformationalVersion>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <AssemblyTitle>DesktopTranslator</AssemblyTitle>
+    <Description>DesktopTranslator</Description>
+    <Trademark>DeskHunt</Trademark>
+    <Company>DeskHunt</Company>
+    <Product>DesktopTranslator</Product>
+    <Copyright>DeskHunt</Copyright>
+    <UpdateRepository>DeskHunt/DesktopTranslator</UpdateRepository>
+    <UpdateAssetName>DesktopTranslator.exe</UpdateAssetName>
+    <UpdateChecksumsAssetName>SHA256SUMS.txt</UpdateChecksumsAssetName>
+  </PropertyGroup>
+</Project>

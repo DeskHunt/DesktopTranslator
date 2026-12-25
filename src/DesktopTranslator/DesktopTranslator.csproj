@@ -1,0 +1,76 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <PlatformTarget>x64</PlatformTarget>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <IncludeAllContentForSelfExtract>true</IncludeAllContentForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <PublishReadyToRun>false</PublishReadyToRun>
+    <PublishTrimmed>false</PublishTrimmed>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>DesktopTranslator</AssemblyName>
+    <RootNamespace>DesktopTranslator</RootNamespace>
+    <ApplicationIcon>..\..\DesktopTranslator.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <NoWarn>$(NoWarn);CS0618;WFO5001;WFO5002;SYSLIB0014</NoWarn>
+  </PropertyGroup>
+
+  <!--
+    Штатный trimming для WinForms запрещён SDK (NETSDK1175), поэтому из self-contained
+    single-file публикации исключаются только проверенные по журналу загрузок сборки:
+    отладчики, дизайнер WinForms, EventLog/PerformanceCounter и неиспользуемые подсистемы
+    (XML/DataContract, Data/DataSets, VB, Mail/WebSockets/HTTP3 и т.п.).
+    Ничего из OCR-стека (Tesseract, System.Drawing, System.Text.Json, System.Windows.Forms)
+    не исключается.
+  -->
+  <PropertyGroup>
+    <DtUnusedRuntimeFiles>;createdump.exe;Microsoft.CSharp.dll;Microsoft.DiaSymReader.Native.amd64.dll;mscordaccore.dll;mscordaccore_amd64_amd64_10.0.1626.57010.dll;mscordbi.dll;Microsoft.VisualBasic.Core.dll;Microsoft.VisualBasic.Forms.dll;Microsoft.VisualBasic.dll;System.CodeDom.dll;System.Configuration.ConfigurationManager.dll;System.Configuration.dll;System.Data.Common.dll;System.Data.dll;System.Data.DataSetExtensions.dll;System.Diagnostics.EventLog.dll;System.Diagnostics.EventLog.Messages.dll;System.Diagnostics.PerformanceCounter.dll;System.DirectoryServices.dll;System.Formats.Tar.dll;System.IO.Compression.Brotli.dll;System.IO.Compression.FileSystem.dll;System.IO.Compression.ZipFile.dll;System.IO.IsolatedStorage.dll;System.IO.Packaging.dll;System.IO.Pipes.dll;System.IO.Pipes.AccessControl.dll;System.Linq.AsyncEnumerable.dll;System.Linq.Expressions.dll;System.Linq.Parallel.dll;System.Linq.Queryable.dll;System.Net.HttpListener.dll;System.Net.Mail.dll;System.Net.Ping.dll;System.Net.Quic.dll;System.Net.ServerSentEvents.dll;System.Net.WebSockets.dll;System.Net.WebSockets.Client.dll;msquic.dll;System.Private.DataContractSerialization.dll;System.Private.Xml.dll;System.Private.Xml.Linq.dll;System.Runtime.Serialization.dll;System.Runtime.Serialization.Formatters.dll;System.Runtime.Serialization.Json.dll;System.Runtime.Serialization.Primitives.dll;System.Runtime.Serialization.Xml.dll;System.Security.Cryptography.Pkcs.dll;System.Security.Cryptography.ProtectedData.dll;System.Security.Cryptography.Xml.dll;System.ServiceModel.Web.dll;System.ServiceProcess.dll;System.Text.Encoding.CodePages.dll;System.Transactions.dll;System.Transactions.Local.dll;System.Web.dll;System.Web.HttpUtility.dll;System.Windows.Forms.Design.dll;System.Windows.Forms.Design.Editors.dll;System.Xml.dll;System.Xml.Linq.dll;System.Xml.ReaderWriter.dll;System.Xml.Serialization.dll;System.Xml.XDocument.dll;System.Xml.XmlDocument.dll;System.Xml.XmlSerializer.dll;System.Xml.XPath.dll;System.Xml.XPath.XDocument.dll;</DtUnusedRuntimeFiles>
+  </PropertyGroup>
+
+  <Target Name="_DtRemoveUnusedRuntimeFiles" BeforeTargets="_ComputeFilesToBundle" Condition="'$(PublishSingleFile)' == 'true'">
+    <ItemGroup>
+      <ResolvedFileToPublish Remove="@(ResolvedFileToPublish)"
+          Condition="$(DtUnusedRuntimeFiles.Contains(';%(ResolvedFileToPublish.Filename)%(ResolvedFileToPublish.Extension);'))" />
+    </ItemGroup>
+  </Target>
+
+  <ItemGroup>
+    <PackageReference Include="Tesseract" Version="5.2.0" ExcludeAssets="build;buildTransitive" />
+    <PackageReference Include="Interop.UIAutomationClient" Version="10.19041.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\Tessdata\*.traineddata" LogicalName="DT.Tessdata.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Resources\Tessdata\LICENSE-tessdata.txt" LogicalName="DT.Tessdata.LICENSE-tessdata.txt" />
+    <EmbeddedResource Include="Resources\Runtime\x64\*.dll" LogicalName="DT.Native.%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+      <_Parameter1>UpdateRepository</_Parameter1>
+      <_Parameter2>$(UpdateRepository)</_Parameter2>
+    </AssemblyAttribute>
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+      <_Parameter1>UpdateAssetName</_Parameter1>
+      <_Parameter2>$(UpdateAssetName)</_Parameter2>
+    </AssemblyAttribute>
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+      <_Parameter1>UpdateChecksumsAssetName</_Parameter1>
+      <_Parameter2>$(UpdateChecksumsAssetName)</_Parameter2>
+    </AssemblyAttribute>
+  </ItemGroup>
+
+</Project>

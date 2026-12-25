@@ -1,0 +1,36 @@
+# Build outputs (portable release EXE is built into /Release)
+/dist/
+/release/
+/Release/
+/Release-*/
+/ReleaseTmp/
+**/bin/
+**/obj/
+
+# User configuration and runtime data (never published)
+Config.ini
+/Logs/
+*.log
+
+# IDE and user-specific files
+.vs/
+.idea/
+*.user
+*.suo
+
+# Code-signing secrets (never commit private keys or certificates)
+*.pfx
+*.p12
+*.snk
+*.key
+*.pem
+*.cer
+*.crt
+*.der
+*.p7b
+*.p7c
+*.chain
+
+# OS files
+Thumbs.db
+desktop.ini
